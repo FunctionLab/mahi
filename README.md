@@ -172,6 +172,14 @@ python get_top_genes.py \
   --top 1000
 ```
 
+## 🔥 News & Updates
+
+- **[Dec 2026]** We release **Mahi v1.1** with refined graph
+  inference, tissue-specific embedding generation, and gene
+  essentiality evaluation using full-training-set refitting.
+- **[Feb 2026]** Mahi v1.0 is released, with pretrained models
+  and contextual gene embeddings across 290 tissues and cell types.
+
 ## Citation
 If you use **Mahi** in your research, please cite:
 
