@@ -313,7 +313,8 @@ def main(args):
         for batch in tqdm(inference_loader):
             batch = batch.to(device)
             out = model.forward(batch.x, batch.edge_index, batch.edge_attr)
-            final_embeddings[batch.n_id.cpu()] = out.cpu()
+            final_embeddings[batch.n_id[:batch.batch_size].cpu()] = out[:batch.batch_size].cpu()
+
         
     emb_dict = {}
     for node_id, idx in node_to_idx.items():

@@ -107,7 +107,9 @@ def cv_eval_xgb(
 
         # save the last fold
         if return_last_model and k == (n_splits - 1):
-            last_model = clf
+            last_model = deepcopy(base)
+            last_model.set_params(scale_pos_weight=n_neg / n_pos)
+            last_model.fit(X, y)
         
     summary = {"oof_pred": oof_pred, "oof_fold": oof_fold} if return_oof else None
 
@@ -230,7 +232,7 @@ def main():
                             if len(y_test) == 0:
                                 print(f"[warn] TEST {cell_line}: no labeled genes; skipping test eval.", flush=True)
                             else:
-                                # the model will evaluate on the test set only
+                                # evaluate the model on the test genes
                                 test_prob = last_model.predict_proba(X_test)[:, 1]
 
                                 # just for logging

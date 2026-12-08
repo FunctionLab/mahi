@@ -88,7 +88,7 @@ def build_norm_graph(edge_index, edge_weight, N):
     return edge_index_norm, edge_weight_norm
 
 def run_appnp(x, edge_index, edge_weight, k, alpha, device):
-    appnp = APPNP(K=k, alpha=alpha, dropout=0.0).to(device)
+    appnp = APPNP(K=k, alpha=alpha, dropout=0.0, normalize=False, add_self_loops=False).to(device)
     appnp.eval()
     with torch.no_grad():
         out = appnp(x, edge_index, edge_weight=edge_weight).cpu().numpy()
