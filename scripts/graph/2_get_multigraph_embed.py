@@ -296,6 +296,14 @@ def main(args):
     model.eval()
     model.freeze()
 
+    sampling_seed = (
+        args.seed if args.sampling_seed is None
+        else args.sampling_seed
+    )
+
+    if args.sampling_seed is not None:
+        set_seed(sampling_seed)
+
     inference_loader = NeighborLoader(
         data,
         input_nodes=torch.arange(data.num_nodes),
@@ -304,7 +312,7 @@ def main(args):
         shuffle=False,
         num_workers=0,
         persistent_workers=False,
-        generator=torch.Generator(device='cpu').manual_seed(args.seed)
+        generator=torch.Generator(device='cpu').manual_seed(sampling_seed)
     )
     
     final_embeddings = torch.zeros((data.num_nodes, emb_dim + (emb_dim if args.global_skip else 0)), dtype=torch.float)
@@ -361,6 +369,8 @@ if __name__ == "__main__":
     ap.add_argument("--use_residual", type=str2bool, default=True)
 
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--sampling_seed", type=int, default=None,
+                help="Random seed for neighborhood sampling.")
 
     args = ap.parse_args()
     main(args)

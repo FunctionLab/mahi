@@ -153,6 +153,13 @@ python wt_mahi.py \
 
 ### **Perturbation (gene KO) analysis**
 You can specify a single tissue (`--tissue`), multiple tissues (`--tissues`), or provide a tissue list file (`--tissues_txt`).
+
+We recommend repeating perturbation analyses across multiple sampling seeds and focusing on biological processes consistently recovered across runs.
+
+By default, the neighborhood sampling seed is 42. To specify a different seed, add `--sampling_seed <seed>` to both `wt_mahi.py` and `perturb_mahi.py` (e.g., `--sampling_seed 43`).
+
+Use the same sampling seed for the corresponding wild-type and perturbed embeddings. Save the results of each run separately to avoid overwriting previous outputs.
+
 ```bash
 python perturb_mahi.py \
   --dir data \
@@ -175,8 +182,9 @@ python get_top_genes.py \
 ## 🔥 News & Updates
 
 - **[Dec 2026]** We release **Mahi v1.1** with refined graph
-  inference, tissue-specific embedding generation, and gene
-  essentiality evaluation using full-training-set refitting.
+  inference, tissue-specific embedding generation, configurable
+  neighborhood sampling seeds, and gene essentiality evaluation
+  using full-training-set refitting.
 - **[Feb 2026]** Mahi v1.0 is released, with pretrained models
   and contextual gene embeddings across 290 tissues and cell types.
 

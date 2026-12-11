@@ -46,6 +46,11 @@ def main():
     parser.add_argument("--tissues", nargs="+", help="One or more tissues (space-separated)")
     parser.add_argument("--tissues_txt", help="Path to txt file with one tissue per line")
 
+    parser.add_argument(
+        "--sampling_seed", type=int, default=None,
+        help="Random seed for neighborhood sampling."
+    )
+
     args = parser.parse_args()
 
     DIR = Path(args.dir)
@@ -71,6 +76,10 @@ def main():
         f"--tissues_txt resources/35_mage_tissues.txt "
         f"--checkpoint {args.checkpoint} "
         f"--output_pkl {DIR}/{GENE}/multigraph_perturb.pkl "
+        + (
+            f"--sampling_seed {args.sampling_seed}"
+            if args.sampling_seed is not None else ""
+        )
     )
 
     # 3. combine embeddings
