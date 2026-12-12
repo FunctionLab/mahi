@@ -90,7 +90,7 @@ sbatch demo.slurm
 ### **Outputs**
 ```bash
 outputs/demo/mahi_gene_essentiality_eval/
-  ├── mahi.metrics_by_cellline_and_tissue.csv    # summary metrics on training set
+  ├── mahi.train_metrics_by_cellline_and_tissue.csv    # summary metrics on training set
   ├── cv_preds/                                  # per-gene out-of-fold predictions
   └── test_preds/                                # per-gene test predictions
 ```
