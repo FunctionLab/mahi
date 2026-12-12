@@ -54,7 +54,8 @@ def extract_X_y_for_index(obj: dict, label_index: int) -> Tuple[np.ndarray, np.n
 
 # 5-fold CV with XGBoost 
 # handle class imbalance
-# return averaged ROCAUC and PRAUC
+# Return pooled out-of-fold ROCAUC and PRAUC
+# and standard deviations across CV folds
 def cv_eval_xgb(
     X: np.ndarray,
     y: np.ndarray,
@@ -113,7 +114,14 @@ def cv_eval_xgb(
         
     summary = {"oof_pred": oof_pred, "oof_fold": oof_fold} if return_oof else None
 
-    return float(np.mean(rocs)), float(np.std(rocs)), float(np.mean(praucs)), float(np.std(praucs)), summary, last_model
+    return (
+        float(roc_auc_score(y, oof_pred)),
+        float(np.std(rocs)),
+        float(average_precision_score(y, oof_pred)),
+        float(np.std(praucs)),
+        summary,
+        last_model
+    )
 
 def main():
     ap = argparse.ArgumentParser(description="Evaluate Mahi embeddings on gene essentiality (per cell line).")
